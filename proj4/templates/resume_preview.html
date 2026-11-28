@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview | SkillBridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'resume_preview.css' %}">
+</head>
+<body>
+<div class="toolbar">
+    <div class="toolbar-inner">
+        <a href="{% url 'resumeformet' %}" class="btn btn-outline">Edit resume</a>
+        <div class="toolbar-actions">
+            <a href="{% url 'employeepro' %}" class="btn btn-outline">Dashboard</a>
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <path d="M6 14h12v8H6z"/>
+                </svg>
+                Print / Save as PDF
+            </button>
+        </div>
+    </div>
+</div>
+
+<main class="paper">
+    <header class="resume-header">
+        <h1>{{ resume.full_name }}</h1>
+        <p class="resume-role">{{ resume.qualification|default:'Professional' }}</p>
+        <div class="contact-line">
+            {% if resume.contact %}<span>{{ resume.contact }}</span>{% endif %}
+            {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+            {% if resume.place %}<span>{{ resume.place }}</span>{% endif %}
+        </div>
+    </header>
+
+    {% if resume.career_objective %}
+    <section class="resume-section">
+        <h2>Career Objective</h2>
+        <div class="section-body">{{ resume.career_objective|linebreaks }}</div>
+    </section>
+    {% endif %}
+
+    {% if resume.academic_detail %}
+    <section class="resume-section">
+        <h2>Academic Details</h2>
+        <div class="section-body">{{ resume.academic_detail|linebreaks }}</div>
+    </section>
+    {% endif %}
+
+    {% if resume.experience %}
+    <section class="resume-section">
+        <h2>Experience</h2>
+        <div class="section-body">{{ resume.experience|linebreaks }}</div>
+    </section>
+    {% endif %}
+
+    <section class="resume-section two-col">
+        <div>
+            <h2>Personal Details</h2>
+            <div class="detail-row"><span>Father's name</span><strong>{{ resume.father_name|default:'—' }}</strong></div>
+            <div class="detail-row"><span>Date of birth</span><strong>{{ resume.date_of_birth|date:"M d, Y"|default:'—' }}</strong></div>
+            <div class="detail-row"><span>Address</span><strong>{{ resume.address|default:'—' }}</strong></div>
+        </div>
+        <div>
+            <h2>Skills &amp; Languages</h2>
+            <div class="detail-row"><span>Qualification</span><strong>{{ resume.qualification|default:'—' }}</strong></div>
+            <div class="detail-row"><span>Languages</span><strong>{{ resume.languages|default:'—' }}</strong></div>
+        </div>
+    </section>
+
+    <section class="declaration">
+        <h2>Declaration</h2>
+        <p>I declare that the information provided above is true and complete to the best of my knowledge.</p>
+        <div class="declaration-footer">
+            <div>
+                <span>Place: {{ resume.place|default:'—' }}</span>
+                <span>Date: {{ resume.declaration_date|date:"M d, Y"|default:'—' }}</span>
+            </div>
+            <div class="signature">{{ resume.signature|default:resume.full_name }}</div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

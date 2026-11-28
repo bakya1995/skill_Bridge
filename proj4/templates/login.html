@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+
+   <link rel="stylesheet" href="{% static 'signup.css' %}">
+   <title>Sign in</title>
+</head>
+<body>
+<div class="signup-card">
+<h2>Log in</h2>
+
+    <form id="signInForm" method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        
+        <div class="form-group">
+            <label for="mobile_no">Mobile Number :</label>
+            <input type="tel" id="mobile_no" name="mobile_no" required><br><br>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password :</label>
+            <input type="password" id="password" name="password" required><br><br>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <div class="login-link">
+      Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
+    </div>
+</div>
+
+</body>
+</html>

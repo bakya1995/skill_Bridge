@@ -1,0 +1,459 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | SkillBridge</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="{% static 'employeepro.css' %}?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span>SkillBridge</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-section="profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+            <button class="nav-item" data-section="jobs">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span>Search Jobs</span>
+            </button>
+            <button class="nav-item" data-section="skills">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span>Skill Development</span>
+            </button>
+            <a href="{% url 'resumeformet' %}" class="nav-item resume-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span>Build Resume</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/logout/" class="nav-item logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <div class="top-bar-actions">
+                <div class="notification-btn" id="notificationBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name={{ user.first_name|default:'User' }}&background=3b82f6&color=fff" alt="{{ user.first_name }}" class="user-avatar">
+                    <span class="user-name">{{ user.first_name|default:'User' }}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Profile Section -->
+            <section id="profile" class="section active">
+                <div class="page-header">
+                    <h1>My Profile</h1>
+                    <p class="page-subtitle">Manage your professional information</p>
+                </div>
+                
+                <div class="profile-grid">
+                    <!-- Profile Card -->
+                    <div class="card profile-card">
+                        <div class="profile-header">
+                            <img src="https://ui-avatars.com/api/?name={{ user.first_name|default:'User' }}&background=3b82f6&color=fff&size=120" alt="{{ user.first_name }}" class="profile-avatar">
+                            <div class="profile-info">
+                                <h2>{{ employee.full_name|default:user.first_name|default:'User' }}</h2>
+                                <p class="profile-role">Job Seeker</p>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                <div>
+                                    <span class="detail-label">Email</span>
+                                    <span class="detail-value">{{ employee.email|default:user.email|default:'Not provided' }}</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <div>
+                                    <span class="detail-label">Phone</span>
+                                    <span class="detail-value">{{ user.profile.mobile_no|default:'Not provided' }}</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <div>
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value" id="profileLocation">{{ employee.location|default:'Not provided' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-primary" id="editProfileBtn"
+                                    data-full-name="{{ employee.full_name|default:user.first_name }}"
+                                    data-email="{{ employee.email|default:user.email }}"
+                                    data-phone="{{ employee.phone|default:user.profile.mobile_no }}"
+                                    data-location="{{ employee.location|default:'' }}"
+                                    data-qualification="{{ employee.qualification|default:'' }}"
+                                    data-experience="{{ employee.experience|default:0 }}"
+                                    data-skills="{{ employee.skills|default:'' }}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Edit Profile
+                            </button>
+                            <a href="{% url 'resume_preview' %}" class="btn btn-outline" id="downloadResumeBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Download Resume
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="card stat-card">
+                            <div class="stat-icon blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="applicationsCount">{{ applications_count }}</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="savedJobsCount">{{ saved_jobs_count }}</span>
+                                <span class="stat-label">Saved Jobs</span>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon purple">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="skillsCount">{{ skills_count }}</span>
+                                <span class="stat-label">Skills</span>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon orange">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="interviewsCount">{{ interviews_count }}</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Jobs Section -->
+            <section id="jobs" class="section">
+                <div class="page-header">
+                    <h1>Search Jobs</h1>
+                    <p class="page-subtitle">Find your dream career opportunity</p>
+                </div>
+                
+                <div class="card search-card">
+                    <div class="search-filters">
+                        <div class="search-input-group">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="jobSearchInput" placeholder="Search by job title, keywords...">
+                        </div>
+                        <div class="filter-group">
+                            <select id="locationFilter">
+                                <option value="">All Locations</option>
+                                <option value="remote">Remote</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="pune">Pune</option>
+                            </select>
+                            <select id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="full-time">Full Time</option>
+                                <option value="part-time">Part Time</option>
+                                <option value="contract">Contract</option>
+                                <option value="internship">Internship</option>
+                            </select>
+                            <select id="experienceFilter">
+                                <option value="">Experience</option>
+                                <option value="0-1">0-1 Years</option>
+                                <option value="1-3">1-3 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="5+">5+ Years</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="searchJobsBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+                    
+                    <div class="jobs-results" id="jobsResults">
+                        <div class="jobs-empty" id="jobsEmpty">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <h3>No jobs found</h3>
+                            <p>Try adjusting your search criteria or browse all jobs</p>
+                        </div>
+                        <div class="jobs-list" id="jobsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skill Development Section -->
+            <section id="skills" class="section">
+                <div class="page-header">
+                    <h1>Skill Development</h1>
+                    <p class="page-subtitle">Enhance your skills with curated learning resources</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-category-card card">
+                        <div class="category-header">
+                            <div class="category-icon tech">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6"/>
+                                    <polyline points="8 6 2 12 8 18"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Programming & Tech</h3>
+                                <p>Master in-demand programming languages</p>
+                            </div>
+                        </div>
+                        <ul class="skill-resources">
+                            <li><a href="https://www.youtube.com/watch?v=kqtD5dpn9C8" target="_blank">Learn Python <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=eIrMbAQSU34" target="_blank">Learn Java <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=s9ALylTC9YQ" target="_blank">JavaScript Fundamentals <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="#" class="coming-soon">React.js <span class="resource-tag">Intermediate</span></a></li>
+                            <li><a href="#" class="coming-soon">Node.js <span class="resource-tag">Intermediate</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category-card card">
+                        <div class="category-header">
+                            <div class="category-icon data">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="16"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Data & Analytics</h3>
+                                <p>Build data analysis and visualization skills</p>
+                            </div>
+                        </div>
+                        <ul class="skill-resources">
+                            <li><a href="https://www.youtube.com/watch?v=SNP4bSwzTno" target="_blank">SQL Basics <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="#" class="coming-soon">Python for Data Science <span class="resource-tag">Intermediate</span></a></li>
+                            <li><a href="#" class="coming-soon">Tableau/Power BI <span class="resource-tag">Intermediate</span></a></li>
+                            <li><a href="#" class="coming-soon">Machine Learning <span class="resource-tag">Advanced</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category-card card">
+                        <div class="category-header">
+                            <div class="category-icon soft">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 1 0 7.78l-1.59 1.59a5.5 5.5 0 0 1-7.78 0L4.61 19.37a5.5 5.5 0 0 1 0-7.78l1.59-1.59a5.5 5.5 0 0 1 7.78 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Career & Soft Skills</h3>
+                                <p>Ace interviews and professional communication</p>
+                            </div>
+                        </div>
+                        <ul class="skill-resources">
+                            <li><a href="https://www.youtube.com/watch?v=ZU9x1vFx5lI" target="_blank">Interview Tips <span class="resource-tag">All Levels</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=SNP4bSwzTno" target="_blank">Spoken English <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="#" class="coming-soon">Resume Writing <span class="resource-tag">All Levels</span></a></li>
+                            <li><a href="#" class="coming-soon">Salary Negotiation <span class="resource-tag">Advanced</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category-card card">
+                        <div class="category-header">
+                            <div class="category-icon business">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Business & Finance</h3>
+                                <p>Understand business fundamentals and finance</p>
+                            </div>
+                        </div>
+                        <ul class="skill-resources">
+                            <li><a href="https://www.youtube.com/watch?v=ZVbj9s15Wzg" target="_blank">E-commerce Business <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=HbMu88xrQIU" target="_blank">Stock Market Basics <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=IZNZnryqz0g" target="_blank">Insurance Details <span class="resource-tag">Beginner</span></a></li>
+                            <li><a href="https://www.youtube.com/watch?v=kDW_icST3Wk" target="_blank">Govt Exam Prep <span class="resource-tag">All Levels</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="editProfileModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Edit Profile</h2>
+            <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <form id="editProfileForm" method="POST" action="{% url 'employee' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" id="editFullName" value="{{ employee.full_name|default:user.first_name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" id="editEmail" value="{{ employee.email|default:user.email }}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" name="phone" id="editPhone" value="{{ employee.phone|default:user.profile.mobile_no }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location" id="editLocation" value="{{ employee.location|default:'' }}" placeholder="City, State">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Qualification</label>
+                        <input type="text" name="qualification" id="editQualification" value="{{ employee.qualification|default:'' }}" placeholder="e.g., B.Tech Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label>Experience (Years)</label>
+                        <select name="experience" id="editExperience">
+                            <option value="0" {% if employee.experience == 0 %}selected{% endif %}>Fresher (0)</option>
+                            <option value="1" {% if employee.experience == 1 %}selected{% endif %}>1 Year</option>
+                            <option value="2" {% if employee.experience == 2 %}selected{% endif %}>2 Years</option>
+                            <option value="3" {% if employee.experience == 3 %}selected{% endif %}>3 Years</option>
+                            <option value="4" {% if employee.experience == 4 %}selected{% endif %}>4 Years</option>
+                            <option value="5" {% if employee.experience >= 5 %}selected{% endif %}>5+ Years</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Skills</label>
+                        <textarea name="skills" id="editSkills" rows="3" placeholder="Enter your skills (comma separated)">{{ employee.skills|default:'' }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Resume</label>
+                    <input type="file" name="resume" id="editResume" accept=".pdf,.doc,.docx">
+                    <small>PDF, DOC, or DOCX (max 5MB)</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'employeepro.js' %}?v=3"></script>
+</body>
+</html>

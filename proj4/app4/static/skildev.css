@@ -1,0 +1,28 @@
+body
+ {
+    font-family: Arial, sans-serif; background-color: #f4f7f6;
+    text-align: center; padding: 20px;
+ }
+    h1
+    {
+         color: #2c3e50;
+    }
+    .skill
+    {
+        display: flex; justify-content: center; gap: 30px; max-width: 900px;
+        margin: 20px auto; text-align: left;
+     }
+    ul
+    {
+        list-style: none; padding: 0; width: 250px; background: white;
+        border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    li
+    {
+        padding: 12px 15px; border-bottom: 1px solid #eee;
+        cursor: pointer; font-weight: bold; color: #34495e;
+     }
+    li:hover
+    {
+        background-color: #3498db; color: white;
+    }

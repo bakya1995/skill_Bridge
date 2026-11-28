@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Registration | SkillBridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'stylee2.css' %}?v=3">
+</head>
+<body>
+<main class="auth-shell">
+    <aside class="brand-panel">
+        <a href="/" class="brand">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <span>SkillBridge</span>
+        </a>
+
+        <div class="brand-content">
+            <span class="eyebrow">FOR EMPLOYERS</span>
+            <h1>Hire the right<br>talent, faster.</h1>
+            <p class="brand-lead">Tell us about your organization and start connecting with skilled professionals looking for their next opportunity.</p>
+
+            <ul class="benefits">
+                <li>
+                    <span class="benefit-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                    </span>
+                    <span><strong>Post jobs in minutes</strong><small>Simple, focused job creation flow</small></span>
+                </li>
+                <li>
+                    <span class="benefit-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                    <span><strong>Reach relevant candidates</strong><small>Match skills to the roles you post</small></span>
+                </li>
+                <li>
+                    <span class="benefit-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </span>
+                    <span><strong>Manage every application</strong><small>Review, shortlist and decide in one place</small></span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="brand-footer">
+            <div class="avatar-stack">
+                <span>AS</span><span>RK</span><span>PM</span><span>+2k</span>
+            </div>
+            <p>Trusted by growing teams on SkillBridge</p>
+        </div>
+    </aside>
+
+    <section class="form-panel">
+        <div class="form-card">
+            <header class="form-header">
+                <span class="step-pill">Employer onboarding</span>
+                <h2>Company profile</h2>
+                <p>Complete the details below to open your dashboard.</p>
+            </header>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" action="{% url 'employer' %}">
+                {% csrf_token %}
+                <fieldset>
+                    <legend>Company information</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="companyName">Company name</label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                                <input type="text" id="companyName" name="company_name" value="{{ form_values.company_name|default:'' }}" placeholder="e.g. Acme Technologies" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="industryType">Industry type</label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                                <input type="text" id="industryType" name="industry_type" value="{{ form_values.industry_type|default:'' }}" placeholder="e.g. Information Technology" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="officeAddress">Office address</label>
+                        <textarea id="officeAddress" name="office_address" rows="2" placeholder="Street, city, state and postal code" required>{{ form_values.office_address|default:'' }}</textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Contact &amp; compliance</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName">Contact name</label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <input type="text" id="contactName" name="contact_name" value="{{ form_values.contact_name|default:'' }}" placeholder="Full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber">Contact number</label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <input type="tel" id="contactNumber" name="contact_number" value="{{ form_values.contact_number|default:'' }}" placeholder="10-digit mobile number" pattern="[0-9+\-\s]{7,15}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="officeEmail">Office email</label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                <input type="email" id="officeEmail" name="office_email" value="{{ form_values.office_email|default:'' }}" placeholder="hr@company.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gstNumber">GST number <span class="optional">Optional</span></label>
+                            <div class="input-wrap">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <input type="text" id="gstNumber" name="gst_number" value="{{ form_values.gst_number|default:'' }}" placeholder="e.g. 27AAPFU0939F1ZV">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="submit-btn">
+                    Continue to dashboard
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+                <p class="form-footnote">Already have an account? <a href="/login/">Sign in</a></p>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

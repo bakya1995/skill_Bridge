@@ -1,0 +1,663 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard | SkillBridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'popup.css' %}?v=3">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/" class="logo">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span>SkillBridge</span>
+            </a>
+            <span class="sidebar-tag">Employer</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" type="button" onclick="scrollToTop()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+                    <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" type="button" onclick="scrollToJobs()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+                <span>My Jobs</span>
+            </button>
+            <button class="nav-item" type="button" onclick="scrollToApplications()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Applications</span>
+                <span class="nav-badge">{{ stats.selected }}</span>
+            </button>
+            <button class="nav-item" type="button" onclick="openNotifications(event)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span>Notifications</span>
+            </button>
+            <button type="button" class="nav-item" onclick="openSettingsModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Company Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}" class="nav-item logout">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <div class="top-bar-actions">
+                <div class="notifications-wrap">
+                    <button type="button" class="notification-btn" id="notificationBtn" onclick="toggleNotifications(event)" aria-label="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-badge">{{ stats.selected }}</span>
+                    </button>
+                    <div class="notifications-panel" id="notificationsPanel">
+                        <strong>Notifications</strong>
+                        <p><span>Selected candidates</span><b>{{ stats.selected }}</b></p>
+                        <p><span>Rejected</span><b>{{ stats.rejected }}</b></p>
+                        <p><span>Cancelled</span><b>{{ stats.cancelled }}</b></p>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name={{ employer.company_name|default:'Employer' }}&background=3b82f6&color=fff" alt="Employer avatar" class="user-avatar">
+                    <span class="user-name">{{ employer.company_name|default:'Employer' }}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }}">
+                            <span>{{ message }}</span>
+                            <button type="button" class="alert-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">Welcome back, {{ employer.company_name|default:'Employer' }}. Here's your hiring overview.</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="openPopup()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Create a Job
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">{{ stats.total_jobs }}</span>
+                        <span class="stat-label">Total Jobs</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">{{ stats.selected }}</span>
+                        <span class="stat-label">Selected Employees</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon red">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">{{ stats.rejected }}</span>
+                        <span class="stat-label">Rejected</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon amber">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">{{ stats.cancelled }}</span>
+                        <span class="stat-label">Cancelled</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="card jobs-card" id="jobsSection">
+                <div class="card-header">
+                    <div>
+                        <h2>Your jobs</h2>
+                        <p>Manage your openings and track applications</p>
+                    </div>
+                    <span class="job-count">{{ stats.total_jobs }} jobs</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Job Title</th>
+                                <th>Description</th>
+                                <th>Applications</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in jobs %}
+                            <tr data-job-id="{{ job.id }}"
+                                data-title="{{ job.title }}"
+                                data-vacancy="{{ job.vacancy }}"
+                                data-experience="{{ job.experience }}"
+                                data-location="{{ job.location }}"
+                                data-skills="{{ job.skills }}"
+                                data-salary="{{ job.salary_range }}"
+                                data-job-type="{{ job.job_type }}"
+                                data-description="{{ job.description }}">
+                                <td class="row-index">{{ forloop.counter }}</td>
+                                <td class="job-title">{{ job.title }}</td>
+                                <td>
+                                    <div class="job-desc">{{ job.description }}</div>
+                                    <small class="job-skills">{{ job.skills }}</small>
+                                </td>
+                                <td><span class="application-count">{{ job.application_count }}</span></td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button type="button" class="btn-icon edit" title="Edit" aria-label="Edit" onclick="openEditModal(this)">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                        </button>
+                                        <button type="button" class="btn-icon delete" title="Delete" aria-label="Delete" onclick="deleteJob({{ job.id }})">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                        </button>
+                                        <button type="button" class="btn-icon view" title="View" aria-label="View" onclick="openViewModal(this)">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="6" class="empty-state">No jobs posted yet. Click "Create a Job" to add your first opening.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card applications-card" id="applicationsSection">
+                <div class="card-header">
+                    <div>
+                        <h2>Applications</h2>
+                        <p>Review candidates and update their status</p>
+                    </div>
+                    <button type="button" class="btn btn-outline" onclick="openApplicationModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Add applicant
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Job</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for application in applications %}
+                            <tr>
+                                <td class="job-title">
+                                    {{ application.applicant_name }}
+                                    <small class="job-skills">{{ application.applicant_email|default:'No email' }}</small>
+                                </td>
+                                <td>{{ application.job.title }}</td>
+                                <td>{{ application.applied_at|date:"M d, Y" }}</td>
+                                <td><span class="status-badge {{ application.status }}">{{ application.get_status_display }}</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button type="button" class="status-action select" title="Select" aria-label="Select" onclick="setApplicationStatus({{ application.id }}, 'selected')">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                        </button>
+                                        <button type="button" class="status-action reject" title="Reject" aria-label="Reject" onclick="setApplicationStatus({{ application.id }}, 'rejected')">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                        </button>
+                                        <button type="button" class="status-action cancel" title="Cancel" aria-label="Cancel" onclick="setApplicationStatus({{ application.id }}, 'cancelled')">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="empty-state">No applications yet. Add an applicant to start reviewing.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div id="jobModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Create a job</h2>
+                <p id="modalSubtitle">Post a new opening for your team</p>
+            </div>
+            <button type="button" class="modal-close" onclick="closePopup()" aria-label="Close">&times;</button>
+        </div>
+        <form id="jobForm" method="post" action="{% url 'popup' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" id="jobAction" value="create">
+            <input type="hidden" name="job_id" id="jobId" value="">
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobTitle">Job title</label>
+                        <input type="text" id="jobTitle" name="title" placeholder="e.g. Frontend Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vacancy">No. of vacancy</label>
+                        <input type="number" id="vacancy" name="vacancy" min="1" value="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="experience">Experience</label>
+                        <input type="text" id="experience" name="experience" placeholder="e.g. 2-4 years" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary range</label>
+                        <input type="text" id="salary" name="salary_range" placeholder="e.g. ₹5L - ₹8L" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g. Chennai or Remote">
+                </div>
+                <div class="form-group">
+                    <label for="skills">Skills</label>
+                    <input type="text" id="skills" name="skills" placeholder="e.g. HTML, CSS, JavaScript" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Job type</label>
+                    <select id="jobType" name="job_type">
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Short role summary and responsibilities" required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closePopup()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="jobSubmitBtn">Publish job</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="viewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="viewTitle">Job details</h2>
+                <p id="viewSubtitle">Posted position details</p>
+            </div>
+            <button type="button" class="modal-close" onclick="closeViewModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="detail-list">
+                <div><span class="detail-label">Vacancy</span><span class="detail-value" id="viewVacancy"></span></div>
+                <div><span class="detail-label">Experience</span><span class="detail-value" id="viewExperience"></span></div>
+                <div><span class="detail-label">Location</span><span class="detail-value" id="viewLocation"></span></div>
+                <div><span class="detail-label">Skills</span><span class="detail-value" id="viewSkills"></span></div>
+                <div><span class="detail-label">Salary range</span><span class="detail-value" id="viewSalary"></span></div>
+                <div><span class="detail-label">Job type</span><span class="detail-value" id="viewJobType"></span></div>
+                <div class="detail-full"><span class="detail-label">Description</span><span class="detail-value" id="viewDescription"></span></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="closeViewModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="applicationModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="applicationTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="applicationTitle">Add applicant</h2>
+                <p>Track a candidate against one of your jobs</p>
+            </div>
+            <button type="button" class="modal-close" onclick="closeApplicationModal()" aria-label="Close">&times;</button>
+        </div>
+        <form method="post" action="{% url 'popup' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_application">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="applicationJob">Job</label>
+                    <select id="applicationJob" name="job_id" required>
+                        {% for job in jobs %}<option value="{{ job.id }}">{{ job.title }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="applicantName">Applicant name</label>
+                    <input type="text" id="applicantName" name="applicant_name" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicantEmail">Email <span class="optional">Optional</span></label>
+                    <input type="email" id="applicantEmail" name="applicant_email" placeholder="candidate@example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeApplicationModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add applicant</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="settingsTitle">Company settings</h2>
+                <p>Update your organization profile</p>
+            </div>
+            <button type="button" class="modal-close" onclick="closeSettingsModal()" aria-label="Close">&times;</button>
+        </div>
+        <form method="post" action="{% url 'employer' %}">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="settingsCompany">Company name</label>
+                        <input type="text" id="settingsCompany" name="company_name" value="{{ employer.company_name|default:'' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsIndustry">Industry type</label>
+                        <input type="text" id="settingsIndustry" name="industry_type" value="{{ employer.industry_type|default:'' }}" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="settingsAddress">Office address</label>
+                    <textarea id="settingsAddress" name="office_address" rows="2" required>{{ employer.office_address|default:'' }}</textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="settingsContactName">Contact name</label>
+                        <input type="text" id="settingsContactName" name="contact_name" value="{{ employer.contact_name|default:'' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsContactNumber">Contact number</label>
+                        <input type="tel" id="settingsContactNumber" name="contact_number" value="{{ employer.contact_number|default:'' }}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="settingsEmail">Office email</label>
+                        <input type="email" id="settingsEmail" name="office_email" value="{{ employer.office_email|default:'' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsGst">GST number <span class="optional">Optional</span></label>
+                        <input type="text" id="settingsGst" name="gst_number" value="{{ employer.gst_number|default:'' }}">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeSettingsModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<form id="deleteForm" method="post" action="{% url 'popup' %}" class="hidden-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="job_id" id="deleteJobId" value="">
+</form>
+
+<form id="applicationStatusForm" method="post" action="{% url 'popup' %}" class="hidden-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="update_application">
+    <input type="hidden" name="application_id" id="statusApplicationId" value="">
+    <input type="hidden" name="status" id="statusValue" value="">
+</form>
+
+<script>
+    const jobModal = document.getElementById('jobModal');
+    const viewModal = document.getElementById('viewModal');
+    const applicationModal = document.getElementById('applicationModal');
+    const settingsModal = document.getElementById('settingsModal');
+    const notificationsPanel = document.getElementById('notificationsPanel');
+
+    function lockScroll() {
+        document.body.classList.add('modal-open');
+    }
+
+    function unlockScroll() {
+        document.body.classList.remove('modal-open');
+    }
+
+    function openPopup() {
+        document.getElementById('jobForm').reset();
+        document.getElementById('jobAction').value = 'create';
+        document.getElementById('jobId').value = '';
+        document.getElementById('modalTitle').textContent = 'Create a job';
+        document.getElementById('modalSubtitle').textContent = 'Post a new opening for your team';
+        document.getElementById('jobSubmitBtn').textContent = 'Publish job';
+        jobModal.classList.add('active');
+        lockScroll();
+        document.getElementById('jobTitle').focus();
+    }
+
+    function closePopup() {
+        jobModal.classList.remove('active');
+        unlockScroll();
+    }
+
+    function openEditModal(button) {
+        const row = button.closest('tr');
+        const data = row.dataset;
+        document.getElementById('jobAction').value = 'update';
+        document.getElementById('jobId').value = data.jobId;
+        document.getElementById('jobTitle').value = data.title;
+        document.getElementById('vacancy').value = data.vacancy;
+        document.getElementById('experience').value = data.experience;
+        document.getElementById('location').value = data.location || '';
+        document.getElementById('skills').value = data.skills;
+        document.getElementById('salary').value = data.salary;
+        document.getElementById('jobType').value = data.jobType;
+        document.getElementById('description').value = data.description;
+        document.getElementById('modalTitle').textContent = 'Edit job';
+        document.getElementById('modalSubtitle').textContent = 'Update the details of this opening';
+        document.getElementById('jobSubmitBtn').textContent = 'Save changes';
+        jobModal.classList.add('active');
+        lockScroll();
+        document.getElementById('jobTitle').focus();
+    }
+
+    function openViewModal(button) {
+        const data = button.closest('tr').dataset;
+        document.getElementById('viewTitle').textContent = data.title;
+        document.getElementById('viewVacancy').textContent = data.vacancy;
+        document.getElementById('viewExperience').textContent = data.experience;
+        document.getElementById('viewLocation').textContent = data.location || 'Not specified';
+        document.getElementById('viewSkills').textContent = data.skills;
+        document.getElementById('viewSalary').textContent = data.salary;
+        document.getElementById('viewJobType').textContent = data.jobType;
+        document.getElementById('viewDescription').textContent = data.description;
+        viewModal.classList.add('active');
+        lockScroll();
+    }
+
+    function closeViewModal() {
+        viewModal.classList.remove('active');
+        unlockScroll();
+    }
+
+    function openApplicationModal() {
+        applicationModal.classList.add('active');
+        lockScroll();
+    }
+
+    function closeApplicationModal() {
+        applicationModal.classList.remove('active');
+        unlockScroll();
+    }
+
+    function openSettingsModal() {
+        settingsModal.classList.add('active');
+        lockScroll();
+        closeSidebarOnMobile();
+    }
+
+    function closeSettingsModal() {
+        settingsModal.classList.remove('active');
+        unlockScroll();
+    }
+
+    function openNotifications(event) {
+        if (event) event.stopPropagation();
+        notificationsPanel.classList.add('open');
+        scrollToTop();
+        closeSidebarOnMobile();
+    }
+
+    function closeSidebarOnMobile() {
+        if (window.innerWidth <= 768) {
+            document.getElementById('sidebar').classList.remove('open');
+        }
+    }
+
+    function deleteJob(jobId) {
+        if (!confirm('Delete this job? This cannot be undone.')) return;
+        document.getElementById('deleteJobId').value = jobId;
+        document.getElementById('deleteForm').submit();
+    }
+
+    function setApplicationStatus(applicationId, status) {
+        document.getElementById('statusApplicationId').value = applicationId;
+        document.getElementById('statusValue').value = status;
+        document.getElementById('applicationStatusForm').submit();
+    }
+
+    function toggleNotifications(event) {
+        event.stopPropagation();
+        notificationsPanel.classList.toggle('open');
+    }
+
+    function scrollToJobs() {
+        document.getElementById('jobsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeSidebarOnMobile();
+    }
+
+    function scrollToApplications() {
+        document.getElementById('applicationsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeSidebarOnMobile();
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeSidebarOnMobile();
+    }
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    [jobModal, viewModal, applicationModal, settingsModal].forEach((modal) => {
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.remove('active');
+                unlockScroll();
+            }
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.notifications-wrap')) {
+            notificationsPanel.classList.remove('open');
+        }
+        if (window.innerWidth <= 768 && !event.target.closest('.sidebar') && !event.target.closest('#menuToggle')) {
+            document.getElementById('sidebar').classList.remove('open');
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        jobModal.classList.remove('active');
+        viewModal.classList.remove('active');
+        applicationModal.classList.remove('active');
+        settingsModal.classList.remove('active');
+        notificationsPanel.classList.remove('open');
+        unlockScroll();
+    });
+</script>
+</body>
+</html>
